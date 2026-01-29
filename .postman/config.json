@@ -1,0 +1,15 @@
+{
+  "workspace": {
+    "id": "37b798c6-b157-483d-8ae6-ba42af545a93"
+  },
+  "entities": {
+    "environments": [
+      "..\\netflix-mercados-environment.postman_environment.json"
+    ],
+    "flows": [],
+    "globals": [],
+    "mocks": [],
+    "specs": [],
+    "collections": []
+  }
+}

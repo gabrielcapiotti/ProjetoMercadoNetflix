@@ -35,8 +35,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String requestPath = request.getRequestURI();
         
-        // Skip JWT validation for public auth endpoints
-        if (requestPath.contains("/auth/")) {
+        // Skip JWT validation only for public auth endpoints (login, register, refresh)
+        if (requestPath.contains("/auth/login") || requestPath.contains("/auth/register") || 
+            requestPath.contains("/auth/refresh-token") || requestPath.contains("/auth/logout")) {
             filterChain.doFilter(request, response);
             return;
         }

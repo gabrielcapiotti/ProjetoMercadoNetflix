@@ -1,0 +1,2018 @@
+{
+  "info": {
+    "_postman_id": "d7c9d3d8-45db-46a0-b117-f59a366331e2",
+    "name": "Netflix Mercados API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Autenticação",
+      "item": [
+        {
+          "name": "Register",
+          "id": "e27147b9-689d-4035-94c1-70aee349095c",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"gabrielcapiottialfa@gmail.com\",\n  \"username\": \"Capiotti\",\n  \"fullName\": \"gabriel capiotti pereira\",\n  \"password\": \"capiotti25\",\n  \"confirmPassword\": \"capiotti25\",\n  \"phoneNumber\": \"+5511980130632\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "95a8eeb2-403b-4cdf-b150-8ba70f44b8fb",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.data && jsonData.data.accessToken) {",
+                  "        pm.collectionVariables.set(\"accessToken\", jsonData.data.accessToken);",
+                  "        pm.collectionVariables.set(\"refreshToken\", jsonData.data.refreshToken);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "f02e155c-df8e-442a-b196-6b69881eb8e2",
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "id": "f692d8cf-55af-4694-a7c5-98719e9b8049",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"gabrielcapiottialfa@gmail.com\",\n  \"password\": \"capiotti25\",\n  \"rememberMe\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "id": "bce7a6fe-4462-4291-80e3-5adabd5592e2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/refresh",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "id": "13fb5a7d-cbe3-42aa-8234-6bf2f04a9c0f",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "id": "db3f6b7a-306a-4df7-8ec2-b1cf2bd87725",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnYWJyaWVsY2FwaW90dGlhbGZhQGdtYWlsLmNvbSIsInVzZXJJZCI6IjM1IiwiaWF0IjoxNzY5NjkzMTA1LCJleHAiOjE3Njk3Nzk1MDV9.KtMwo9Yuz5qsOkjZ91vRTyhDXiaDIMJB9mBwJ_1i7DJF6MMJ7DmC-JpJot7G4Cr1WEm7J0n8rhQcbeLF-3fLKQ"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "ad5c03e1-8ece-43ec-82ef-72642a549b20"
+    },
+    {
+      "name": "2. Mercados",
+      "item": [
+        {
+          "name": "Listar Mercados",
+          "id": "45515132-b3b9-451e-a492-a3209e6243a7",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalhes Mercado",
+          "id": "b0c23ce4-e10d-4ca2-8bc2-88a6d4973a2c",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mercados Próximos",
+          "id": "32a89b0f-c9d5-4dbe-b361-8e2626965970",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados/proximos?latitude=&longitude=&distancia=&limit=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados",
+                "proximos"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": ""
+                },
+                {
+                  "key": "longitude",
+                  "value": ""
+                },
+                {
+                  "key": "distancia",
+                  "value": ""
+                },
+                {
+                  "key": "limit",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Meus Mercados",
+          "id": "406aca44-fa46-49a7-a4d7-bd3df9122fb2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados/meus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados",
+                "meus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Mercado",
+          "id": "9e9ba06b-b6fc-4cfa-8b82-ff495e85fd79",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\",\n  \"descricao\": \"\",\n  \"endereco\": \"\",\n  \"bairro\": \"\",\n  \"estado\": \"\",\n  \"cep\": \"\",\n  \"latitude\": \"\",\n  \"longitude\": \"\",\n  \"phone1\": \"\",\n  \"phone2\": \"\",\n  \"email\": \"\",\n  \"website\": \"\",\n  \"fotoCapa\": \"\",\n  \"fotoLogo\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Mercado",
+          "id": "85714682-1c46-4dfa-9b17-ec173f9bad81",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\",\n  \"descricao\": \"\",\n  \"endereco\": \"\",\n  \"bairro\": \"\",\n  \"estado\": \"\",\n  \"cep\": \"\",\n  \"latitude\": \"\",\n  \"longitude\": \"\",\n  \"phone1\": \"\",\n  \"phone2\": \"\",\n  \"email\": \"\",\n  \"website\": \"\",\n  \"fotoCapa\": \"\",\n  \"fotoLogo\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Mercado",
+          "id": "d90dbb4c-14ed-49c9-af1a-a6fad1989bbf",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restaurar Mercado",
+          "id": "5b40728d-3492-4f2b-b668-ade7a39b4f7b",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados/:id/restaurar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados",
+                ":id",
+                "restaurar"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Aprovar Mercado (ADMIN)",
+          "id": "03b16294-854d-4829-bf17-4f4cb606c4fa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados/:id/aprovar?motivo=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados",
+                ":id",
+                "aprovar"
+              ],
+              "query": [
+                {
+                  "key": "motivo",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rejeitar Mercado (ADMIN)",
+          "id": "72576bb9-3654-4866-b513-faa3481e9822",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/mercados/:id/rejeitar?motivo=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mercados",
+                ":id",
+                "rejeitar"
+              ],
+              "query": [
+                {
+                  "key": "motivo",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "58ad9e0b-9c66-42ad-93ae-0db2dea023ec"
+    },
+    {
+      "name": "3. Avaliações",
+      "item": [
+        {
+          "name": "Listar Avaliações do Mercado",
+          "id": "ad4e2933-54c9-48bb-ad0f-fb476b6cd948",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "avaliacoes",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalhes Avaliação",
+          "id": "11030649-edc4-4b31-a45d-3e288564870f",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "avaliacoes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Avaliação do Usuário no Mercado",
+          "id": "1272f795-2c31-4958-9909-9075acb17bb0",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes/usuario/:userId/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "avaliacoes",
+                "usuario",
+                ":userId",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "userId"
+                },
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Avaliação",
+          "id": "f58a6463-db45-40a3-9b50-615bc74c5764",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mercadoId\": 0,\n  \"estrelas\": 5,\n  \"comentario\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "avaliacoes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Avaliação",
+          "id": "9fc3cd0f-496d-4531-a384-ce066ab4e5b3",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estrelas\": 5,\n  \"comentario\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "avaliacoes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Avaliação",
+          "id": "3f06b4c2-a8d7-4a06-8e8d-11694df75787",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "avaliacoes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Desativar Avaliação (ADMIN)",
+          "id": "abdfe343-0c36-463a-8a0b-b954a8b7a3a2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes/:id/desativar?motivo=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "avaliacoes",
+                ":id",
+                "desativar"
+              ],
+              "query": [
+                {
+                  "key": "motivo",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ativar Avaliação (ADMIN)",
+          "id": "d4a75e8b-c9e6-42db-a87f-c1be9090513e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes/:id/ativar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "avaliacoes",
+                ":id",
+                "ativar"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "fbceb87c-bcbf-455b-99e2-d319acbd876d"
+    },
+    {
+      "name": "4. Comentários",
+      "item": [
+        {
+          "name": "Listar Comentários da Avaliação",
+          "id": "eb22dd1b-bf00-4bfe-9cf7-26acd55d3be4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/comentarios/avaliacao/:avaliacaoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comentarios",
+                "avaliacao",
+                ":avaliacaoId"
+              ],
+              "variable": [
+                {
+                  "key": "avaliacaoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalhes Comentário",
+          "id": "19fcaa84-8b9a-4842-82db-c0d27737cdf9",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/comentarios/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comentarios",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Respostas do Comentário",
+          "id": "9eec52f0-a13e-4940-af8e-402e4fc7643f",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/comentarios/:id/respostas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comentarios",
+                ":id",
+                "respostas"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Comentário",
+          "id": "1141dd8f-2782-482d-8805-d80901a3faf0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"avaliacaoId\": 0,\n  \"comentarioPaiId\": null,\n  \"texto\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/comentarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comentarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Comentário",
+          "id": "4017b4e1-749f-4d37-8d0f-4f78949b3d8f",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/comentarios/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comentarios",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Comentário",
+          "id": "7683984a-99d9-430b-8e9f-4b37f3312dba",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comentarios/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comentarios",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Desativar Comentário (ADMIN)",
+          "id": "4e9763d1-a546-4423-8306-fd51fa0ebf96",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comentarios/:id/desativar?motivo=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comentarios",
+                ":id",
+                "desativar"
+              ],
+              "query": [
+                {
+                  "key": "motivo",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ativar Comentário (ADMIN)",
+          "id": "f21206b3-66b5-4f8b-a6cf-6b9971d0f65e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comentarios/:id/ativar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comentarios",
+                ":id",
+                "ativar"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "b1341444-0129-4066-b5ce-05b41997ab3d"
+    },
+    {
+      "name": "5. Favoritos",
+      "item": [
+        {
+          "name": "Meus Favoritos",
+          "id": "5aabd0b9-e052-47a8-9313-28abcc3c2474",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/favoritos/meus-favoritos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                "meus-favoritos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Favoritos do Usuário",
+          "id": "11002776-4ac3-446c-81a4-a23e77f7d775",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/favoritos/usuario/:userId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                "usuario",
+                ":userId"
+              ],
+              "variable": [
+                {
+                  "key": "userId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalhes Favorito",
+          "id": "63239bc1-5b4d-4528-a62f-07dd450a2480",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/favoritos/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verificar Favorito",
+          "id": "a0582f52-0a3b-4736-80e6-d7a21f26bc9e",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/favoritos/verificar/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                "verificar",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionar Favorito",
+          "id": "f2010c6d-7cc7-45cf-9873-f0db6a8bd7ce",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/favoritos?mercadoId=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "favoritos"
+              ],
+              "query": [
+                {
+                  "key": "mercadoId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remover Favorito por ID",
+          "id": "7a07a8b1-59f9-47ca-88d7-43eaf65c6fa8",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/favoritos/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remover Favorito por Mercado",
+          "id": "ab3d7b8e-51a3-4557-ae19-231f8f1058ee",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/favoritos/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "dad1938d-02de-45a5-b18e-c5133026e5d3"
+    },
+    {
+      "name": "6. Horários",
+      "item": [
+        {
+          "name": "Listar Horários do Mercado",
+          "id": "54d6bfd4-8598-4441-9cc8-9507ba5f4b52",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "horarios",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Horário por Dia da Semana",
+          "id": "50bcde8c-a393-4b8c-aae6-016962a4faee",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/mercado/:mercadoId/dia/:diaSemana",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "horarios",
+                "mercado",
+                ":mercadoId",
+                "dia",
+                ":diaSemana"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                },
+                {
+                  "key": "diaSemana"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Horário (ADMIN)",
+          "id": "1cbdc830-462d-4608-b123-88adb18cb479",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diaSemana\": \"MONDAY\",\n  \"horaAbertura\": \"08:00\",\n  \"horaFechamento\": \"18:00\",\n  \"aberto\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "horarios",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Horário (ADMIN)",
+          "id": "a60d6304-c7ed-4acb-b00b-587554174ca7",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"horaAbertura\": \"08:00\",\n  \"horaFechamento\": \"18:00\",\n  \"aberto\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/:id/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "horarios",
+                ":id",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                },
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Horário (ADMIN)",
+          "id": "afd30df8-2a7d-4659-8e95-31fa8ccf5b59",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/:id/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "horarios",
+                ":id",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                },
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Dias Especiais",
+          "id": "464fb941-4e79-42e0-85ef-1a1bc4c53d2d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/:mercadoId/dias-especiais",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "horarios",
+                ":mercadoId",
+                "dias-especiais"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Dia Especial (ADMIN)",
+          "id": "95eb888b-a79d-4421-b46b-2a5d3a8622b6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"2024-12-25\",\n  \"descricao\": \"Natal\",\n  \"funcionando\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/:mercadoId/dias-especiais",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "horarios",
+                ":mercadoId",
+                "dias-especiais"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Dia Especial (ADMIN)",
+          "id": "28b3da95-3b66-4bac-8b47-9a4aea098f7a",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/:mercadoId/dias-especiais/:diaEspecialId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "horarios",
+                ":mercadoId",
+                "dias-especiais",
+                ":diaEspecialId"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                },
+                {
+                  "key": "diaEspecialId"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "66fb0c67-eee5-4741-a57c-6c7a4aadc0d0"
+    },
+    {
+      "name": "7. Notificações",
+      "item": [
+        {
+          "name": "Listar Notificações",
+          "id": "1bab4dc4-31e6-491b-bd90-bf5a3e550759",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Notificações Não Lidas",
+          "id": "f02f04a8-f75d-41c8-a02b-06d915364636",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes/nao-lidas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes",
+                "nao-lidas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalhes Notificação",
+          "id": "87ec3145-97a3-4890-9b99-068d1903efb7",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contar Não Lidas",
+          "id": "bb865169-dd1e-4821-bcba-68fbd5c2b36f",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes/contar/nao-lidas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes",
+                "contar",
+                "nao-lidas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Notificação",
+          "id": "0bac67c1-608b-4e16-85bc-a974694f4fee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"\",\n  \"mensagem\": \"\",\n  \"tipo\": \"\",\n  \"urlDestino\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Marcar como Lida",
+          "id": "c9e24185-18ad-41fc-af08-f6909f146a9a",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes/:id/marcar-lida",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes",
+                ":id",
+                "marcar-lida"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Marcar Todas como Lidas",
+          "id": "90f82057-77f3-4a7f-9d72-4107d6a84de3",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes/marcar-todas-lidas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes",
+                "marcar-todas-lidas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Notificação",
+          "id": "d66c019f-ee10-4a97-83b1-e5d0ecb378b5",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Todas Notificações",
+          "id": "46be6257-6608-443e-a7d6-7e4abf622f6c",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notificacoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notificacoes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "d55433a5-5cd0-44d1-ba2b-4af6b88f41a3"
+    },
+    {
+      "name": "8. Promoções",
+      "item": [
+        {
+          "name": "Listar Promoções",
+          "id": "29495d41-25e0-4b92-b954-25cf61fe4a4f",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/promocoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "promocoes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalhes Promoção",
+          "id": "60d03be7-9b49-44d2-af5c-67a342bc13f4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/promocoes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "promocoes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Promoções do Mercado",
+          "id": "71700ce9-46e3-40f1-90ba-8a48afd66a10",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/promocoes/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "promocoes",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar Código Promoção",
+          "id": "2b19564f-a2a4-47d0-be10-46029681ad9e",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/promocoes/codigo/:codigo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "promocoes",
+                "codigo",
+                ":codigo"
+              ],
+              "variable": [
+                {
+                  "key": "codigo"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar Promoção (ADMIN)",
+          "id": "75cac42e-27bf-4ac9-9014-a7c4993a3c9a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"\",\n  \"descricao\": \"\",\n  \"foto\": \"\",\n  \"desconto\": 10,\n  \"codigo\": \"\",\n  \"dataInicio\": \"\",\n  \"dataFim\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/promocoes/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "promocoes",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar Promoção (ADMIN)",
+          "id": "7d5871d5-9226-46db-a11a-d72fe771dfdb",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"\",\n  \"descricao\": \"\",\n  \"foto\": \"\",\n  \"desconto\": 10,\n  \"codigo\": \"\",\n  \"dataInicio\": \"\",\n  \"dataFim\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/promocoes/:id/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "promocoes",
+                ":id",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                },
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar Promoção (ADMIN)",
+          "id": "0eab6f68-ffe1-4edb-bd7e-098e69f1a5c1",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/promocoes/:id/mercado/:mercadoId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "promocoes",
+                ":id",
+                "mercado",
+                ":mercadoId"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                },
+                {
+                  "key": "mercadoId"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "4321accb-e274-48be-a7e1-a85f5c244082"
+    }
+  ],
+  "variable": [
+    {
+      "id": "aeabd434-7c00-4bfb-875e-1106162c321e",
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "id": "8cf69504-21a0-414c-95a7-b711e9dfdb9d",
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "id": "66cc9cff-b01e-41f9-958d-ec81f8ddac90",
+      "key": "refreshToken",
+      "value": ""
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -110,9 +111,16 @@ public class AuthController {
      */
     @GetMapping("/me")
     @Operation(summary = "Obter dados do usuário", description = "Retorna os dados do usuário autenticado")
-    public ResponseEntity<ApiResponse<UserResponse>> getCurrentUser(
-            @AuthenticationPrincipal UserPrincipal userPrincipal) {
-
+    public ResponseEntity<ApiResponse<UserResponse>> getCurrentUser(Authentication authentication) {
+        
+        if (authentication == null || authentication.getPrincipal() == null) {
+            return ResponseEntity.status(401).body(ApiResponse.<UserResponse>builder()
+                    .success(false)
+                    .message("Usuário não autenticado")
+                    .build());
+        }
+        
+        UserPrincipal userPrincipal = (UserPrincipal) authentication.getPrincipal();
         var user = userService.getUserById(userPrincipal.getId());
         UserResponse response = userService.convertToResponse(user);
 
