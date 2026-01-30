@@ -16,13 +16,13 @@ import java.util.List;
 @Configuration
 public class CorsConfig {
 
-    @Value("${cors.allowed-origins}")
+    @Value("${cors.allowed-origins:*}")
     private String allowedOrigins;
 
-    @Value("${cors.allowed-methods}")
+    @Value("${cors.allowed-methods:GET,POST,PUT,DELETE,OPTIONS,PATCH}")
     private String allowedMethods;
 
-    @Value("${cors.allowed-headers}")
+    @Value("${cors.allowed-headers:Origin,Accept,X-Requested-With,Content-Type,Access-Control-Request-Method,Access-Control-Request-Headers,Authorization}")
     private String allowedHeaders;
 
     @Value("${cors.max-age:3600}")
@@ -35,18 +35,25 @@ public class CorsConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         
-        // Usar setAllowedOriginPatterns para permitir wildcards (*)
-        List<String> origins = Arrays.asList(allowedOrigins.split(","));
-        configuration.setAllowedOriginPatterns(origins);
+        // Se é wildcard, usar padrão regex para aceitar qualquer origem
+        if ("*".equals(allowedOrigins.trim())) {
+            // Aceita qualquer origem em desenvolvimento
+            // Padrão regex: .*
+            configuration.setAllowedOriginPatterns(Arrays.asList(".*"));
+            configuration.setAllowCredentials(false);
+        } else {
+            // Para produção, usar lista específica
+            List<String> origins = Arrays.asList(allowedOrigins.split("\\s*,\\s*"));
+            configuration.setAllowedOrigins(origins);
+            configuration.setAllowCredentials(true);
+        }
         
-        List<String> methods = Arrays.asList(allowedMethods.split(","));
+        List<String> methods = Arrays.asList(allowedMethods.split("\\s*,\\s*"));
         configuration.setAllowedMethods(methods);
         
-        List<String> headers = Arrays.asList(allowedHeaders.split(","));
+        List<String> headers = Arrays.asList(allowedHeaders.split("\\s*,\\s*"));
         configuration.setAllowedHeaders(headers);
         
-        // Não usar credentials com wildcard - Spring não permite
-        configuration.setAllowCredentials(false);
         configuration.setMaxAge(maxAge);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

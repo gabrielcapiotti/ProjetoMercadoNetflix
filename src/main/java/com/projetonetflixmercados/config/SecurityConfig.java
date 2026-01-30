@@ -83,6 +83,9 @@ public class SecurityConfig {
                         })
                 )
                 .authorizeHttpRequests(authz -> authz
+                        // Permitir OPTIONS em qualquer lugar (para CORS preflight)
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        
                         // Endpoints públicos
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/mercados/**").permitAll()
