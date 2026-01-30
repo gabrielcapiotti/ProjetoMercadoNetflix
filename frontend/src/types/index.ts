@@ -1,14 +1,15 @@
 // ==================== AUTH TYPES ====================
 export interface LoginRequest {
   email: string;
-  senha: string;
+  password: string;
 }
 
 export interface RegisterRequest {
-  nome: string;
+  fullName: string;
   email: string;
-  senha: string;
-  telefone?: string;
+  password: string;
+  phoneNumber?: string;
+  username?: string;
 }
 
 export interface AuthResponse {
@@ -21,9 +22,9 @@ export interface AuthResponse {
 
 export interface User {
   id: number;
-  nome: string;
+  fullName: string;
   email: string;
-  telefone?: string;
+  phoneNumber?: string;
   roles: string[];
   ativo: boolean;
   createdAt: string;

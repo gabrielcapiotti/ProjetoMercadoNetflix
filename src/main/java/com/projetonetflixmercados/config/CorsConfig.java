@@ -42,9 +42,11 @@ public class CorsConfig {
         List<String> methods = Arrays.asList(allowedMethods.split(","));
         configuration.setAllowedMethods(methods);
         
-        configuration.setAllowedHeaders(Arrays.asList(allowedHeaders.split(",")));
+        List<String> headers = Arrays.asList(allowedHeaders.split(","));
+        configuration.setAllowedHeaders(headers);
         
-        configuration.setAllowCredentials(true);
+        // Não usar credentials com wildcard - Spring não permite
+        configuration.setAllowCredentials(false);
         configuration.setMaxAge(maxAge);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

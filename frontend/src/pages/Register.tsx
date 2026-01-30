@@ -9,11 +9,11 @@ export const Register: React.FC = () => {
   const { register } = useAuth();
 
   const [formData, setFormData] = useState({
-    nome: '',
+    fullName: '',
     email: '',
-    senha: '',
-    confirmarSenha: '',
-    telefone: '',
+    password: '',
+    confirmPassword: '',
+    phoneNumber: '',
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -22,7 +22,7 @@ export const Register: React.FC = () => {
     e.preventDefault();
     setError('');
 
-    if (formData.senha !== formData.confirmarSenha) {
+    if (formData.password !== formData.confirmPassword) {
       setError('As senhas não coincidem');
       return;
     }
@@ -30,7 +30,7 @@ export const Register: React.FC = () => {
     setLoading(true);
 
     try {
-      const { confirmarSenha, ...registerData } = formData;
+      const { confirmPassword, ...registerData } = formData;
       await register(registerData);
       navigate('/');
     } catch (err) {
@@ -51,12 +51,12 @@ export const Register: React.FC = () => {
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="form-group">
-              <label htmlFor="nome">Nome completo</label>
+              <label htmlFor="fullName">Nome completo</label>
               <input
-                id="nome"
+                id="fullName"
                 type="text"
-                value={formData.nome}
-                onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
+                value={formData.fullName}
+                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                 placeholder="Seu nome"
                 required
               />
@@ -75,23 +75,23 @@ export const Register: React.FC = () => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="telefone">Telefone (opcional)</label>
+              <label htmlFor="phoneNumber">Telefone (opcional)</label>
               <input
-                id="telefone"
+                id="phoneNumber"
                 type="tel"
-                value={formData.telefone}
-                onChange={(e) => setFormData({ ...formData, telefone: e.target.value })}
+                value={formData.phoneNumber}
+                onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
                 placeholder="(11) 98765-4321"
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="senha">Senha</label>
+              <label htmlFor="password">Senha</label>
               <input
-                id="senha"
+                id="password"
                 type="password"
-                value={formData.senha}
-                onChange={(e) => setFormData({ ...formData, senha: e.target.value })}
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 placeholder="Mínimo 6 caracteres"
                 required
                 minLength={6}
@@ -99,13 +99,13 @@ export const Register: React.FC = () => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="confirmarSenha">Confirmar senha</label>
+              <label htmlFor="confirmPassword">Confirmar senha</label>
               <input
-                id="confirmarSenha"
+                id="confirmPassword"
                 type="password"
-                value={formData.confirmarSenha}
+                value={formData.confirmPassword}
                 onChange={(e) =>
-                  setFormData({ ...formData, confirmarSenha: e.target.value })
+                  setFormData({ ...formData, confirmPassword: e.target.value })
                 }
                 placeholder="Digite a senha novamente"
                 required
