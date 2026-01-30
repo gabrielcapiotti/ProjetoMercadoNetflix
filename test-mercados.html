@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Endpoints - Mercados API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.delete {
+            background: #e74c3c;
+        }
+
+        button.delete:hover {
+            background: #c0392b;
+        }
+
+        .output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .output pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .status.success {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .status.error {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .status.info {
+            background: #3498db;
+            color: white;
+        }
+
+        .token-display {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏪 Netflix Mercados API - Tester</h1>
+        <p class="subtitle">Teste todos os endpoints da API de Mercados</p>
+
+        <!-- Login Section -->
+        <div class="section">
+            <h2>🔐 1. Autenticação</h2>
+            <button onclick="login()">Fazer Login</button>
+            <div id="login-output" class="output" style="display:none;"></div>
+        </div>
+
+        <!-- List Mercados -->
+        <div class="section">
+            <h2>📋 2. Listar Mercados</h2>
+            <button onclick="listarMercados()">Listar Todos os Mercados</button>
+            <div id="list-output" class="output" style="display:none;"></div>
+        </div>
+
+        <!-- Create Mercado -->
+        <div class="section">
+            <h2>➕ 3. Criar Mercado</h2>
+            <div class="grid">
+                <input type="text" id="nome" placeholder="Nome do Mercado" value="Mercado Teste Central">
+                <input type="text" id="telefone" placeholder="Telefone" value="(11) 98765-4321">
+                <input type="text" id="endereco" placeholder="Endereço" value="Rua das Flores, 123">
+                <input type="text" id="bairro" placeholder="Bairro" value="Centro">
+                <input type="text" id="cidade" placeholder="Cidade" value="São Paulo">
+                <input type="text" id="estado" placeholder="Estado" value="SP">
+                <input type="text" id="cep" placeholder="CEP" value="01234-567">
+            </div>
+            <div class="grid" style="margin-top: 10px;">
+                <input type="number" step="0.0001" id="latitude" placeholder="Latitude" value="-23.5505">
+                <input type="number" step="0.0001" id="longitude" placeholder="Longitude" value="-46.6333">
+            </div>
+            <input type="text" id="descricao" placeholder="Descrição" value="Mercado de teste localizado no centro da cidade">
+            <button onclick="criarMercado()">Criar Mercado</button>
+            <div id="create-output" class="output" style="display:none;"></div>
+        </div>
+
+        <!-- Get Mercado by ID -->
+        <div class="section">
+            <h2>🔍 4. Buscar Mercado por ID</h2>
+            <input type="number" id="mercado-id" placeholder="ID do Mercado" value="1">
+            <button onclick="buscarMercado()">Buscar Mercado</button>
+            <div id="get-output" class="output" style="display:none;"></div>
+        </div>
+
+        <!-- Search by Proximity -->
+        <div class="section">
+            <h2>📍 5. Buscar por Proximidade</h2>
+            <div class="grid">
+                <input type="number" step="0.0001" id="search-lat" placeholder="Latitude" value="-23.5505">
+                <input type="number" step="0.0001" id="search-lon" placeholder="Longitude" value="-46.6333">
+                <input type="number" id="raio" placeholder="Raio (km)" value="10">
+            </div>
+            <button onclick="buscarProximos()">Buscar Próximos</button>
+            <div id="proximity-output" class="output" style="display:none;"></div>
+        </div>
+
+        <!-- Update Mercado -->
+        <div class="section">
+            <h2>✏️ 6. Atualizar Mercado</h2>
+            <input type="number" id="update-id" placeholder="ID do Mercado" value="1">
+            <input type="text" id="update-nome" placeholder="Novo Nome" value="Mercado Teste - ATUALIZADO">
+            <button onclick="atualizarMercado()">Atualizar Mercado</button>
+            <div id="update-output" class="output" style="display:none;"></div>
+        </div>
+
+        <!-- Delete Mercado -->
+        <div class="section">
+            <h2>🗑️ 7. Deletar Mercado</h2>
+            <input type="number" id="delete-id" placeholder="ID do Mercado" value="1">
+            <button class="delete" onclick="deletarMercado()">Deletar Mercado</button>
+            <div id="delete-output" class="output" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const BASE_URL = 'http://localhost:8080/api';
+        let token = '';
+        let mercadoIdCriado = null;
+
+        function showOutput(elementId, content, isError = false) {
+            const output = document.getElementById(elementId);
+            output.style.display = 'block';
+            const statusClass = isError ? 'error' : 'success';
+            output.innerHTML = `<div class="status ${statusClass}">${isError ? '❌ Erro' : '✅ Sucesso'}</div><pre>${content}</pre>`;
+        }
+
+        async function login() {
+            try {
+                const response = await fetch(`${BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@mercados.com',
+                        senha: 'admin123456'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    token = data.accessToken;
+                    showOutput('login-output', 
+                        `Login realizado com sucesso!\n\nToken: ${token.substring(0, 50)}...\n\n${JSON.stringify(data, null, 2)}`
+                    );
+                } else {
+                    showOutput('login-output', `Erro: ${JSON.stringify(data, null, 2)}`, true);
+                }
+            } catch (error) {
+                showOutput('login-output', `Erro de conexão: ${error.message}`, true);
+            }
+        }
+
+        async function listarMercados() {
+            if (!token) {
+                alert('Faça login primeiro!');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${BASE_URL}/mercados`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                showOutput('list-output', JSON.stringify(data, null, 2), !response.ok);
+            } catch (error) {
+                showOutput('list-output', `Erro: ${error.message}`, true);
+            }
+        }
+
+        async function criarMercado() {
+            if (!token) {
+                alert('Faça login primeiro!');
+                return;
+            }
+
+            const mercado = {
+                nome: document.getElementById('nome').value,
+                endereco: document.getElementById('endereco').value,
+                bairro: document.getElementById('bairro').value,
+                cidade: document.getElementById('cidade').value,
+                estado: document.getElementById('estado').value,
+                cep: document.getElementById('cep').value,
+                telefone: document.getElementById('telefone').value,
+                latitude: parseFloat(document.getElementById('latitude').value),
+                longitude: parseFloat(document.getElementById('longitude').value),
+                descricao: document.getElementById('descricao').value,
+                categorias: ['Alimentos', 'Bebidas', 'Limpeza']
+            };
+
+            try {
+                const response = await fetch(`${BASE_URL}/mercados`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(mercado)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.id) {
+                    mercadoIdCriado = data.id;
+                    document.getElementById('mercado-id').value = data.id;
+                    document.getElementById('update-id').value = data.id;
+                    document.getElementById('delete-id').value = data.id;
+                }
+                
+                showOutput('create-output', JSON.stringify(data, null, 2), !response.ok);
+            } catch (error) {
+                showOutput('create-output', `Erro: ${error.message}`, true);
+            }
+        }
+
+        async function buscarMercado() {
+            if (!token) {
+                alert('Faça login primeiro!');
+                return;
+            }
+
+            const id = document.getElementById('mercado-id').value;
+
+            try {
+                const response = await fetch(`${BASE_URL}/mercados/${id}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                showOutput('get-output', JSON.stringify(data, null, 2), !response.ok);
+            } catch (error) {
+                showOutput('get-output', `Erro: ${error.message}`, true);
+            }
+        }
+
+        async function buscarProximos() {
+            if (!token) {
+                alert('Faça login primeiro!');
+                return;
+            }
+
+            const lat = document.getElementById('search-lat').value;
+            const lon = document.getElementById('search-lon').value;
+            const raio = document.getElementById('raio').value;
+
+            try {
+                const response = await fetch(
+                    `${BASE_URL}/mercados/proximos?latitude=${lat}&longitude=${lon}&raioKm=${raio}`,
+                    {
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+                showOutput('proximity-output', JSON.stringify(data, null, 2), !response.ok);
+            } catch (error) {
+                showOutput('proximity-output', `Erro: ${error.message}`, true);
+            }
+        }
+
+        async function atualizarMercado() {
+            if (!token) {
+                alert('Faça login primeiro!');
+                return;
+            }
+
+            const id = document.getElementById('update-id').value;
+            const mercado = {
+                nome: document.getElementById('update-nome').value,
+                endereco: document.getElementById('endereco').value,
+                bairro: document.getElementById('bairro').value,
+                cidade: document.getElementById('cidade').value,
+                estado: document.getElementById('estado').value,
+                cep: document.getElementById('cep').value,
+                telefone: document.getElementById('telefone').value,
+                latitude: parseFloat(document.getElementById('latitude').value),
+                longitude: parseFloat(document.getElementById('longitude').value),
+                descricao: 'Mercado de teste ATUALIZADO',
+                categorias: ['Alimentos', 'Bebidas', 'Limpeza', 'Padaria']
+            };
+
+            try {
+                const response = await fetch(`${BASE_URL}/mercados/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(mercado)
+                });
+
+                const data = await response.json();
+                showOutput('update-output', JSON.stringify(data, null, 2), !response.ok);
+            } catch (error) {
+                showOutput('update-output', `Erro: ${error.message}`, true);
+            }
+        }
+
+        async function deletarMercado() {
+            if (!token) {
+                alert('Faça login primeiro!');
+                return;
+            }
+
+            const id = document.getElementById('delete-id').value;
+
+            if (!confirm(`Tem certeza que deseja deletar o mercado ID ${id}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${BASE_URL}/mercados/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                showOutput('delete-output', JSON.stringify(data, null, 2), !response.ok);
+            } catch (error) {
+                showOutput('delete-output', `Erro: ${error.message}`, true);
+            }
+        }
+
+        // Auto-login ao carregar a página
+        window.addEventListener('load', () => {
+            console.log('Página carregada. Servidor disponível em:', BASE_URL);
+        });
+    </script>
+</body>
+</html>
